@@ -5,6 +5,7 @@ import { ManageCategories } from "@/components/ManageCategories";
 import { Button } from "@/components/ui/button";
 import { useTable } from "@/lib/atlas";
 import { Empty } from "@/components/atlas-ui";
+import { categoryPlate } from "@/lib/plates";
 
 export const Route = createFileRoute("/_authenticated/")({
   head: () => ({
@@ -49,6 +50,12 @@ function Home() {
 
   return (
     <div className="space-y-10">
+      {/* Pancreas plate in the background, matching the category pages */}
+      <div
+        aria-hidden
+        className="plate-backdrop"
+        style={{ backgroundImage: `url(${categoryPlate("HPB").src})` }}
+      />
       <div className="flex items-end justify-between gap-4">
         <div>
           <p className="eyebrow">Operative Atlas</p>
