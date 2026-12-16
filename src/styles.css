@@ -72,7 +72,7 @@
   --gilt: #8a6d3b;
   --plate-filter: grayscale(1) brightness(1.12) contrast(1.35) sepia(0.45);
   --plate-blend: multiply;
-  --plate-opacity: 0.3;
+  --plate-opacity: 0.13;
   --shadow-soft: 0 1px 2px rgb(43 36 32 / 6%), 0 6px 20px -12px rgb(43 36 32 / 20%);
   --shadow-fab: 0 8px 24px -8px oklch(0.35 0.04 148 / 45%);
 }
@@ -106,9 +106,9 @@
     --ring: #8fae8a;
     --stat: #d39a7a;
     --gilt: #c49a5a;
-    --plate-filter: grayscale(1) invert(1) contrast(1.5) brightness(0.9) sepia(1) saturate(0.8);
+    --plate-filter: grayscale(1) invert(1) contrast(1.3) brightness(0.85) sepia(0.9) saturate(0.7);
     --plate-blend: screen;
-    --plate-opacity: 0.22;
+    --plate-opacity: 0.14;
     --shadow-soft: 0 1px 2px rgb(0 0 0 / 30%), 0 6px 20px -12px rgb(0 0 0 / 60%);
     --shadow-fab: 0 8px 24px -8px rgb(0 0 0 / 60%);
   }
@@ -166,28 +166,27 @@
 
 /* Anatomy plate behind category/subdivision headers (see PlateHeader) */
 .plate-backdrop {
-  position: absolute;
+  /* Fills the whole content area (right of the sidebar), behind everything */
+  position: fixed;
   z-index: -1;
   pointer-events: none;
-  top: -1.5rem;
-  right: -1rem;
-  width: min(65%, 760px);
-  height: 42rem;
+  top: 0;
+  bottom: 0;
+  left: 15rem;
+  right: 0;
   background-repeat: no-repeat;
-  background-position: right top;
-  background-size: contain;
+  background-position: center 35%;
+  background-size: min(100%, 1100px) auto;
   filter: var(--plate-filter);
   opacity: var(--plate-opacity);
   mix-blend-mode: var(--plate-blend);
-  /* Soft vignette so no edge of the image is ever visible */
-  -webkit-mask-image: radial-gradient(ellipse 50% 50% at 55% 42%, #000 45%, transparent 100%);
-  mask-image: radial-gradient(ellipse 50% 50% at 55% 42%, #000 45%, transparent 100%);
+  /* Soft vignette so the image edges never show */
+  -webkit-mask-image: radial-gradient(ellipse 70% 75% at 50% 50%, #000 35%, transparent 100%);
+  mask-image: radial-gradient(ellipse 70% 75% at 50% 50%, #000 35%, transparent 100%);
 }
 @media (max-width: 767px) {
   .plate-backdrop {
-    width: 85%;
-    height: 26rem;
-    right: -1rem;
+    left: 0;
   }
 }
 .plate-rule {
