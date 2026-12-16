@@ -70,7 +70,7 @@
   --ring: oklch(0.53 0.04 148);
   --stat: #7a2e2a;
   --gilt: #8a6d3b;
-  --plate-filter: sepia(0.9) contrast(1.1);
+  --plate-filter: grayscale(1) brightness(1.12) contrast(1.35) sepia(0.45);
   --plate-blend: multiply;
   --plate-opacity: 0.3;
   --shadow-soft: 0 1px 2px rgb(43 36 32 / 6%), 0 6px 20px -12px rgb(43 36 32 / 20%);
@@ -106,7 +106,7 @@
     --ring: #8fae8a;
     --stat: #d39a7a;
     --gilt: #c49a5a;
-    --plate-filter: invert(1) sepia(1) saturate(0.8) brightness(0.9);
+    --plate-filter: grayscale(1) invert(1) contrast(1.5) brightness(0.9) sepia(1) saturate(0.8);
     --plate-blend: screen;
     --plate-opacity: 0.22;
     --shadow-soft: 0 1px 2px rgb(0 0 0 / 30%), 0 6px 20px -12px rgb(0 0 0 / 60%);
@@ -171,27 +171,22 @@
   pointer-events: none;
   top: -1.5rem;
   right: -1rem;
-  width: min(62%, 560px);
-  height: 34rem;
+  width: min(65%, 760px);
+  height: 42rem;
   background-repeat: no-repeat;
   background-position: right top;
   background-size: contain;
   filter: var(--plate-filter);
   opacity: var(--plate-opacity);
   mix-blend-mode: var(--plate-blend);
-  -webkit-mask-image:
-    linear-gradient(to right, transparent 0%, #000 45%),
-    linear-gradient(to bottom, #000 55%, transparent 100%);
-  -webkit-mask-composite: source-in;
-  mask-image:
-    linear-gradient(to right, transparent 0%, #000 45%),
-    linear-gradient(to bottom, #000 55%, transparent 100%);
-  mask-composite: intersect;
+  /* Soft vignette so no edge of the image is ever visible */
+  -webkit-mask-image: radial-gradient(ellipse 50% 50% at 55% 42%, #000 45%, transparent 100%);
+  mask-image: radial-gradient(ellipse 50% 50% at 55% 42%, #000 45%, transparent 100%);
 }
 @media (max-width: 767px) {
   .plate-backdrop {
-    width: 80%;
-    height: 24rem;
+    width: 85%;
+    height: 26rem;
     right: -1rem;
   }
 }
