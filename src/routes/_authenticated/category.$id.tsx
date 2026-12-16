@@ -55,7 +55,7 @@ function CategoryPage() {
       {subs.length === 0 ? (
         <Empty>No subdivisions yet. Tap Edit to add some.</Empty>
       ) : (
-        <ul className="divide-y divide-border rounded-lg border border-border bg-card">
+        <ul className="divide-y divide-border rounded-lg border plate-card">
           {subs.map((s) => {
             const nOps = operations.filter((o) => o.subsection_id === s.id).length;
             const nConds = conditions.filter((c) => c.subsection_id === s.id).length;
@@ -84,7 +84,7 @@ function CategoryPage() {
       {(unfiledOps.length > 0 || unfiledConds.length > 0) && (
         <section className="mt-8">
           <p className="eyebrow mb-2">Not in a subdivision</p>
-          <ul className="divide-y divide-border rounded-lg border border-border bg-card text-sm">
+          <ul className="divide-y divide-border rounded-lg border plate-card text-sm">
             {unfiledOps.map((o) => (
               <li key={o.id}>
                 <Link

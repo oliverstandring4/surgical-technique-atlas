@@ -65,7 +65,7 @@ function SubPage() {
         }
       />
 
-      <div className="mb-5 grid grid-cols-2 gap-1 rounded-md border border-border bg-paper p-1">
+      <div className="mb-5 grid grid-cols-2 gap-1 rounded-md border plate-card p-1">
         {(["operations", "conditions"] as const).map((t) => (
           <button
             key={t}
@@ -87,7 +87,7 @@ function SubPage() {
         ops.length === 0 ? (
           <Empty>No operations yet in {sub.name}.</Empty>
         ) : (
-          <ul className="divide-y divide-border rounded-lg border border-border bg-card">
+          <ul className="divide-y divide-border rounded-lg border plate-card">
             {ops.map((o) => {
               const names = cards
                 .filter((c) => c.operation_id === o.id)
@@ -119,7 +119,7 @@ function SubPage() {
           No conditions yet in {sub.name}. Add topics like "Thyroid nodule" with their workup.
         </Empty>
       ) : (
-        <ul className="divide-y divide-border rounded-lg border border-border bg-card">
+        <ul className="divide-y divide-border rounded-lg border plate-card">
           {conds.map((c) => {
             const n = operations.filter((o) => o.condition_ids.includes(c.id)).length;
             return (
