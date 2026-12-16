@@ -111,14 +111,14 @@ function Shell() {
 
       <div className="min-w-0 flex-1">
         <header className="sticky top-0 z-20 border-b border-border bg-background/90 backdrop-blur safe-top">
-          <div className="mx-auto flex max-w-4xl items-center gap-3 px-4 py-3 md:px-8">
+          <div className="mx-auto flex max-w-7xl items-center gap-3 px-4 py-3 md:px-8">
             <Link to="/" className="md:hidden">
               <img src="/icon-192.png" alt="Home" width={30} height={30} className="rounded-md" />
             </Link>
             <GlobalSearch className="flex-1" />
           </div>
         </header>
-        <main className="mx-auto max-w-4xl px-4 pb-36 pt-6 md:px-8 md:pb-16">
+        <main className="mx-auto max-w-7xl px-4 pb-36 pt-6 md:px-8 md:pb-16">
           <Outlet />
         </main>
       </div>
