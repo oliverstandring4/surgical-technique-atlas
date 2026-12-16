@@ -7,6 +7,8 @@ import { supabase } from "@/integrations/supabase/client";
 import { Chip, Empty } from "@/components/atlas-ui";
 import { Button } from "@/components/ui/button";
 import { Breadcrumb, JumpNav } from "@/components/item-nav";
+import { LandmarkLiterature } from "@/components/LandmarkLiterature";
+import { landmarksFor } from "@/lib/landmarks";
 
 export const Route = createFileRoute("/_authenticated/conditions/$id")({
   head: () => ({ meta: [{ title: "Condition — Operative Atlas" }] }),
@@ -28,6 +30,7 @@ function ConditionView() {
   const cat = categories.find((x) => x.id === c.category_id);
   const sub = subsections.find((s) => s.id === c.subsection_id);
   const ops = operations.filter((o) => o.condition_ids.includes(c.id));
+  const landmarks = landmarksFor(c.title, c.tags, sub?.name);
   const asText = () =>
     [
       c.title,
@@ -78,6 +81,7 @@ function ConditionView() {
       <JumpNav
         items={[
           ...CONDITION_SECTIONS.map((s) => ({ key: s.key, label: s.label })),
+          ...(landmarks.length ? [{ key: "landmarks", label: "Landmark literature" }] : []),
           { key: "ops", label: "Operations" },
         ]}
       />
@@ -90,6 +94,12 @@ function ConditionView() {
             <Popouts parentType="condition" parentId={c.id} section={s.key} />
           </section>
         ))}
+        {landmarks.length > 0 && (
+          <section id="sec-landmarks" className="scroll-mt-32">
+            <h2 className="mb-3 border-b border-border pb-1.5 text-xl">Landmark literature</h2>
+            <LandmarkLiterature groups={landmarks} />
+          </section>
+        )}
         <section id="sec-ops" className="scroll-mt-32">
           <h2 className="mb-2 border-b border-border pb-1.5 text-xl">Operations</h2>
           {ops.length === 0 ? (

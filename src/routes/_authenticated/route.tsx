@@ -6,10 +6,21 @@ import {
   useNavigate,
   useRouterState,
 } from "@tanstack/react-router";
-import { useState } from "react";
-import { Home, Search, Plus, Menu, FileText, Hash, Link2, Settings } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import {
+  ChevronRight,
+  Home,
+  Search,
+  Plus,
+  Menu,
+  FileText,
+  Hash,
+  Link2,
+  Settings,
+} from "lucide-react";
 import { useTable } from "@/lib/atlas";
 import { supabase } from "@/integrations/supabase/client";
+import { roman } from "@/lib/plates";
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/_authenticated")({
@@ -68,7 +79,7 @@ function Shell() {
   return (
     <div className="min-h-screen md:flex">
       {/* Desktop sidebar */}
-      <aside className="sticky top-0 hidden h-screen w-60 shrink-0 flex-col border-r border-border px-5 py-8 md:flex">
+      <aside className="sticky top-0 hidden h-screen w-60 shrink-0 flex-col border-r border-border bg-sidebar px-5 py-8 md:flex">
         <Link to="/" className="flex items-center gap-2.5">
           <img src="/icon-192.png" alt="" width={30} height={30} className="rounded-md" />
           <span className="font-serif text-xl">Operative Atlas</span>
@@ -82,18 +93,14 @@ function Shell() {
         <nav className="mt-8 space-y-0.5 overflow-y-auto">
           <NavItem to="/" label="Home" icon={Home} active={isActive("/")} />
           <p className="eyebrow px-3 pb-1 pt-5">Atlas</p>
-          {categories.map((c) => (
-            <Link
+          {categories.map((c, i) => (
+            <CategoryNavItem
               key={c.id}
-              to="/category/$id"
-              params={{ id: c.id }}
-              className={cn(
-                "flex items-center rounded-md px-3 py-2 text-sm text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground",
-                activeCat === c.id && "bg-accent text-accent-foreground",
-              )}
-            >
-              {c.name}
-            </Link>
+              numeral={roman(i + 1)}
+              category={c}
+              subs={subsections.filter((s) => s.category_id === c.id)}
+              active={activeCat === c.id}
+            />
           ))}
           <p className="eyebrow px-3 pb-1 pt-5">Tools</p>
           {TOOLS.map((n) => (
@@ -181,4 +188,81 @@ function activeCategory(path: string, subs: WithCat[], ops: WithCat[], conds: Wi
   if (kind === "operations") return ops.find((o) => o.id === id)?.category_id ?? null;
   if (kind === "conditions") return conds.find((c) => c.id === id)?.category_id ?? null;
   return null;
+}
+
+/** Sidebar category that pops its subdivisions out to the right on hover (desktop only). */
+function CategoryNavItem({
+  numeral,
+  category,
+  subs,
+  active,
+}: {
+  numeral: string;
+  category: { id: string; name: string };
+  subs: { id: string; name: string }[];
+  active: boolean;
+}) {
+  const ref = useRef<HTMLDivElement>(null);
+  const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const [pos, setPos] = useState<{ top: number; left: number } | null>(null);
+
+  const open = () => {
+    if (closeTimer.current) clearTimeout(closeTimer.current);
+    const r = ref.current?.getBoundingClientRect();
+    if (r) setPos({ top: r.top, left: r.right });
+  };
+  // Short delay so the pointer can travel from the category into the pop-out.
+  const close = () => {
+    if (closeTimer.current) clearTimeout(closeTimer.current);
+    closeTimer.current = setTimeout(() => setPos(null), 150);
+  };
+  useEffect(
+    () => () => {
+      if (closeTimer.current) clearTimeout(closeTimer.current);
+    },
+    [],
+  );
+
+  return (
+    <div ref={ref} onMouseEnter={open} onMouseLeave={close}>
+      <Link
+        to="/category/$id"
+        params={{ id: category.id }}
+        onClick={() => setPos(null)}
+        className={cn(
+          "flex items-center rounded-md px-3 py-2 text-sm text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground",
+          (active || pos) && "bg-accent text-accent-foreground",
+          active && "shadow-[inset_3px_0_0_var(--color-primary)]",
+        )}
+      >
+        <span className="w-7 shrink-0 font-serif text-[0.7rem] text-gilt">{numeral}</span>
+        <span className="flex-1">{category.name}</span>
+        {subs.length > 0 && <ChevronRight size={14} className="opacity-50" />}
+      </Link>
+      {pos && subs.length > 0 && (
+        <div
+          className="fixed z-50 pl-2"
+          style={{ top: pos.top, left: pos.left }}
+          onMouseEnter={open}
+          onMouseLeave={close}
+        >
+          <ul className="min-w-48 rounded-lg border border-border bg-card p-1 shadow-soft">
+            {subs.map((s) => (
+              <li key={s.id}>
+                <Link
+                  to="/sub/$id"
+                  params={{ id: s.id }}
+                  search={{ tab: "operations" }}
+                  onClick={() => setPos(null)}
+                  className="block rounded-md px-3 py-2 text-sm text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground"
+                >
+                  {s.name}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+    </div>
+  );
 }

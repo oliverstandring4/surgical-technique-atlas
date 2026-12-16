@@ -35,36 +35,83 @@
   --color-ring: var(--ring);
   --color-ring-offset-background: var(--background);
   --color-paper: var(--paper);
+  --color-sidebar: var(--sidebar);
+  --color-stat: var(--stat);
+  --color-gilt: var(--gilt);
   --shadow-soft: var(--shadow-soft);
   --shadow-fab: var(--shadow-fab);
 }
 
 :root {
   --radius: 0.5rem;
-  --background: oklch(0.965 0.008 95);
-  --paper: oklch(0.985 0.005 95);
-  --foreground: oklch(0.27 0.01 145);
-  --card: oklch(0.985 0.005 95);
-  --card-foreground: oklch(0.27 0.01 145);
-  --popover: oklch(0.985 0.005 95);
-  --popover-foreground: oklch(0.27 0.01 145);
+  /* Parchment (light) */
+  --background: #f2eadb;
+  --paper: #faf5ea;
+  --sidebar: #ece2cf;
+  --foreground: #2b2420;
+  --card: #faf5ea;
+  --card-foreground: #2b2420;
+  --popover: #faf5ea;
+  --popover-foreground: #2b2420;
   --primary: oklch(0.53 0.04 148);
-  --primary-foreground: oklch(0.98 0.005 95);
-  --secondary: oklch(0.93 0.012 110);
-  --secondary-foreground: oklch(0.27 0.01 145);
-  --muted: oklch(0.935 0.01 100);
-  --muted-foreground: oklch(0.5 0.012 140);
-  --accent: oklch(0.91 0.02 140);
-  --accent-foreground: oklch(0.3 0.03 148);
+  --primary-foreground: #f7efe0;
+  --secondary: #ece2cf;
+  --secondary-foreground: #2b2420;
+  --muted: #ece2cf;
+  --muted-foreground: #7a6c5f;
+  --accent: #dfe5d6;
+  --accent-foreground: #2f3f31;
   --destructive: oklch(0.52 0.1 30);
-  --destructive-foreground: oklch(0.98 0.005 95);
+  --destructive-foreground: #f7efe0;
   --warning: oklch(0.5 0.07 70);
   --warning-soft: oklch(0.94 0.03 85);
-  --border: oklch(0.87 0.017 125);
-  --input: oklch(0.87 0.017 125);
+  --border: #dccfb6;
+  --input: #dccfb6;
   --ring: oklch(0.53 0.04 148);
-  --shadow-soft: 0 1px 2px oklch(0.27 0.01 145 / 6%), 0 6px 20px -12px oklch(0.27 0.01 145 / 18%);
+  --stat: #7a2e2a;
+  --gilt: #8a6d3b;
+  --plate-filter: sepia(0.9) contrast(1.1);
+  --plate-blend: multiply;
+  --plate-opacity: 0.3;
+  --shadow-soft: 0 1px 2px rgb(43 36 32 / 6%), 0 6px 20px -12px rgb(43 36 32 / 20%);
   --shadow-fab: 0 8px 24px -8px oklch(0.35 0.04 148 / 45%);
+}
+
+/* Anatomy theatre (dark): follows the device setting */
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --background: #1d1a17;
+    --paper: #26221e;
+    --sidebar: #171513;
+    --foreground: #efe6d4;
+    --card: #26221e;
+    --card-foreground: #efe6d4;
+    --popover: #26221e;
+    --popover-foreground: #efe6d4;
+    --primary: #8fae8a;
+    --primary-foreground: #1d1a17;
+    --secondary: #2f2923;
+    --secondary-foreground: #efe6d4;
+    --muted: #2f2923;
+    --muted-foreground: #a89a85;
+    --accent: #2c3329;
+    --accent-foreground: #e3ead9;
+    --destructive: oklch(0.65 0.13 30);
+    --destructive-foreground: #1d1a17;
+    --warning: oklch(0.78 0.09 75);
+    --warning-soft: #3a3224;
+    --border: #3a332b;
+    --input: #3a332b;
+    --ring: #8fae8a;
+    --stat: #d39a7a;
+    --gilt: #c49a5a;
+    --plate-filter: invert(1) sepia(1) saturate(0.8) brightness(0.9);
+    --plate-blend: screen;
+    --plate-opacity: 0.22;
+    --shadow-soft: 0 1px 2px rgb(0 0 0 / 30%), 0 6px 20px -12px rgb(0 0 0 / 60%);
+    --shadow-fab: 0 8px 24px -8px rgb(0 0 0 / 60%);
+  }
 }
 
 @layer base {
@@ -113,8 +160,45 @@
   font-size: 0.7rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--color-muted-foreground);
+  color: var(--color-gilt);
   font-weight: 500;
+}
+
+/* Anatomy plate behind category/subdivision headers (see PlateHeader) */
+.plate-backdrop {
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  top: -1.5rem;
+  right: -1rem;
+  width: min(62%, 560px);
+  height: 34rem;
+  background-repeat: no-repeat;
+  background-position: right top;
+  background-size: contain;
+  filter: var(--plate-filter);
+  opacity: var(--plate-opacity);
+  mix-blend-mode: var(--plate-blend);
+  -webkit-mask-image:
+    linear-gradient(to right, transparent 0%, #000 45%),
+    linear-gradient(to bottom, #000 55%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to right, transparent 0%, #000 45%),
+    linear-gradient(to bottom, #000 55%, transparent 100%);
+  mask-composite: intersect;
+}
+@media (max-width: 767px) {
+  .plate-backdrop {
+    width: 80%;
+    height: 24rem;
+    right: -1rem;
+  }
+}
+.plate-rule {
+  height: 2px;
+  width: min(300px, 60%);
+  background: linear-gradient(90deg, var(--color-primary), transparent);
 }
 
 @utility safe-bottom {

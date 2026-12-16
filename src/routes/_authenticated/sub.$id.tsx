@@ -3,6 +3,8 @@ import { ChevronRight, Plus } from "lucide-react";
 import { useTable } from "@/lib/atlas";
 import { attendingName } from "@/components/PreferenceCards";
 import { Empty } from "@/components/atlas-ui";
+import { PlateHeader } from "@/components/PlateHeader";
+import { subdivisionPlate } from "@/lib/plates";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
@@ -38,27 +40,30 @@ function SubPage() {
     .sort((a, b) => a.title.localeCompare(b.title));
 
   return (
-    <div>
-      <p className="eyebrow">
-        {cat ? (
-          <Link to="/category/$id" params={{ id: cat.id }} className="hover:text-foreground">
-            {cat.name}
-          </Link>
-        ) : (
-          "Atlas"
-        )}
-      </p>
-      <div className="mt-1 mb-5 flex items-end justify-between gap-4">
-        <h1 className="text-3xl md:text-4xl">{sub.name}</h1>
-        <Button asChild size="sm">
-          <Link
-            to={tab === "operations" ? "/operations/new" : "/conditions/new"}
-            search={{ sub: sub.id }}
-          >
-            <Plus /> {tab === "operations" ? "Operation" : "Condition"}
-          </Link>
-        </Button>
-      </div>
+    <div className="relative">
+      <PlateHeader
+        plate={subdivisionPlate(sub.name, cat?.name)}
+        eyebrow={
+          cat ? (
+            <Link to="/category/$id" params={{ id: cat.id }} className="hover:text-foreground">
+              {cat.name}
+            </Link>
+          ) : (
+            "Atlas"
+          )
+        }
+        title={sub.name}
+        action={
+          <Button asChild size="sm">
+            <Link
+              to={tab === "operations" ? "/operations/new" : "/conditions/new"}
+              search={{ sub: sub.id }}
+            >
+              <Plus /> {tab === "operations" ? "Operation" : "Condition"}
+            </Link>
+          </Button>
+        }
+      />
 
       <div className="mb-5 grid grid-cols-2 gap-1 rounded-md border border-border bg-paper p-1">
         {(["operations", "conditions"] as const).map((t) => (

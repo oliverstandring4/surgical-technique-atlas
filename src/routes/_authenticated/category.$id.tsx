@@ -3,7 +3,9 @@ import { useState } from "react";
 import { ChevronRight, Settings2 } from "lucide-react";
 import { useTable } from "@/lib/atlas";
 import { ManageSubdivisions } from "@/components/ManageSubdivisions";
-import { Empty, PageHeader } from "@/components/atlas-ui";
+import { Empty } from "@/components/atlas-ui";
+import { PlateHeader } from "@/components/PlateHeader";
+import { categoryPlate, roman } from "@/lib/plates";
 import { Button } from "@/components/ui/button";
 
 export const Route = createFileRoute("/_authenticated/category/$id")({
@@ -29,11 +31,21 @@ function CategoryPage() {
     (c) => c.category_id === id && !subs.some((s) => s.id === c.subsection_id),
   );
 
+  const index = (cats.data ?? []).findIndex((c) => c.id === id) + 1;
+  const nOpsAll = operations.filter((o) => o.category_id === id).length;
+  const nCondsAll = conditions.filter((c) => c.category_id === id).length;
+
   return (
-    <div>
-      <PageHeader
-        eyebrow="Atlas"
+    <div className="relative">
+      <PlateHeader
+        plate={categoryPlate(cat.name)}
+        eyebrow={`Plate ${roman(index)}`}
         title={cat.name}
+        subtitle={subs.map((s) => s.name).join(" · ") || undefined}
+        stats={[
+          { n: nOpsAll, label: nOpsAll === 1 ? "operation" : "operations" },
+          { n: nCondsAll, label: nCondsAll === 1 ? "condition" : "conditions" },
+        ]}
         action={
           <Button variant="outline" size="sm" onClick={() => setManage(true)}>
             <Settings2 /> Edit
